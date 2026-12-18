@@ -1,0 +1,71 @@
+# Sonora keeps only the settings that differ from their defaults here.
+# See full configuration docs: https://sonorahq.org/docs/settings
+
+# Theme, icons and the shape of the interface
+[appearance]
+adaptive_theme = true
+icons = "solar"
+
+# The window frame and its controls
+[window]
+transparent = true
+transparency = 0.203125
+
+# The player bar
+[player_bar]
+layout = "compact"
+
+# The visualizer
+[visualizer]
+
+[visualizer.screens]
+lyrics = true
+queue = true
+
+# How tracks play
+[playback]
+normalisation = true
+
+# The sound device and how it is opened
+[output]
+rate = 48000
+
+# Where lyrics come from and how they show
+[lyrics]
+sources = [
+    "Apple Music",
+    "Jellyfin",
+    "Local",
+    "LrcLib",
+    "Plex",
+    "Spotify",
+    "Subsonic",
+    "YouTube Music",
+]
+priority = [
+    "Local",
+    "Subsonic",
+    "Jellyfin",
+    "Plex",
+    "Spotify",
+    "YouTube Music",
+    "Apple Music",
+    "LrcLib",
+    "Kugou",
+    "NetEase",
+]
+
+# The Discord status
+[discord]
+presence = true
+show_paused = true
+badge = "artist"
+sonora_button = false
+
+# What every slot of the title bar, the sidebar and the player bar holds
+[panels]
+library = ["songs", "albums", "artists", "playlists"]
+player = ["sessions", "lyrics", "queue"]
+sidebar = ["home", "search", "history"]
+title-end = []
+title-start = ["back", "forward", "refresh"]

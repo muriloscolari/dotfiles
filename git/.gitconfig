@@ -7,3 +7,10 @@
 [user]
 	email = contato@muriloscolari.me
 	name = Murilo Scolari
+[credential "https://git.muriloscolari.me"]
+	helper = 
+	useHttpPath = true
+	helper = !GITEA_CLI_CONFIG_DIR=/home/murilo/.config/gitea-cli /usr/bin/gt auth git-credential --host https://git.muriloscolari.me
+[credential "https://gitlab.com"]
+	helper = 
+	helper = !/usr/bin/glab auth git-credential
