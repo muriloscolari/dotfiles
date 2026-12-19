@@ -75,6 +75,13 @@ if [[ ${BLE_VERSION-} ]]; then
   ble-face -s syntax_error 'fg=203,underline'
   ble-face -s command_function 'fg=183'
   ble-face -s filename_directory 'fg=116,underline'
+  # Desativa o modo/aviso MULTILINE do ble.sh (Enter sempre executa como no Bash normal)
+  bleopt keymap_emacs_mode_string_multiline=
+  function blerc/emacs-load-hook {
+    ble-bind -f 'C-m' accept-line
+    ble-bind -f 'RET' accept-line
+  }
+  blehook/eval-after-load keymap_emacs blerc/emacs-load-hook
   ble-attach
 elif command -v fzf >/dev/null 2>&1; then
   eval "$(fzf --bash 2>/dev/null)" || true
